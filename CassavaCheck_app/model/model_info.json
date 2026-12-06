@@ -1,0 +1,36 @@
+{
+  "model": "mobilenetv3_large",
+  "input_size": 224,
+  "input_range": "0-255 RGB, resized (not cropped)",
+  "classes": [
+    {
+      "index": 0,
+      "code": "CBB",
+      "name": "Cassava Bacterial Blight (CBB)"
+    },
+    {
+      "index": 1,
+      "code": "CBSD",
+      "name": "Cassava Brown Streak Disease (CBSD)"
+    },
+    {
+      "index": 2,
+      "code": "CGM",
+      "name": "Cassava Green Mottle (CGM)"
+    },
+    {
+      "index": 3,
+      "code": "CMD",
+      "name": "Cassava Mosaic Disease (CMD)"
+    },
+    {
+      "index": 4,
+      "code": "Healthy",
+      "name": "Healthy"
+    }
+  ],
+  "test_accuracy": 0.7224,
+  "test_macro_f1": 0.633,
+  "trained_on": "Kaggle Cassava Leaf Disease Classification (2020), Makerere AI Lab / NaCRRI, Uganda",
+  "created": "2026-12-06"
+}

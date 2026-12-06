@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CassavaCheck – Offline Leaf Disease Detector</title>
+  <meta name="description" content="Detect cassava leaf diseases offline from a photo, using an on-device AI model.">
+  <meta name="theme-color" content="#1f5c2e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <div>
+        <h1>CassavaCheck</h1>
+        <p class="sub">Leaf disease detector · works offline</p>
+      </div>
+    </div>
+    <span id="netStatus" class="pill">…</span>
+  </header>
+
+  <main>
+    <section id="loadingCard" class="card status">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingText">Loading the AI model…</p>
+    </section>
+
+    <section id="captureCard" class="card" hidden>
+      <h2>Check a leaf</h2>
+      <p class="hint">Photograph <strong>one cassava leaf</strong>, close up, in daylight, filling most of the frame.</p>
+      <div class="actions">
+        <label class="btn primary">
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+          <span>Take photo</span>
+        </label>
+        <label class="btn">
+          <input id="galleryInput" type="file" accept="image/*" hidden>
+          <span>Choose from gallery</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="resultCard" class="card" hidden>
+      <div class="result-top">
+        <img id="preview" alt="Selected leaf photo">
+        <div class="verdict">
+          <p class="label">Result</p>
+          <h2 id="verdictName">–</h2>
+          <p id="verdictConf" class="conf"></p>
+          <p id="verdictTime" class="meta"></p>
+        </div>
+      </div>
+      <div id="lowConf" class="notice" hidden>
+        <strong>Not sure.</strong> The model's confidence is low. Retake the photo closer to a single leaf, in good light, or ask an extension officer.
+      </div>
+      <h3>All classes</h3>
+      <ul id="probList" class="probs"></ul>
+      <div id="advice" class="advice"></div>
+      <button id="againBtn" class="btn primary wide">Check another leaf</button>
+    </section>
+
+    <section id="historyCard" class="card" hidden>
+      <div class="row-between">
+        <h2>Recent checks</h2>
+        <button id="clearHistory" class="link">Clear</button>
+      </div>
+      <ul id="historyList" class="history"></ul>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>About this app and model</summary>
+        <div id="aboutBody" class="about"></div>
+      </details>
+      <details>
+        <summary>Speed test (for the project report)</summary>
+        <div class="about">
+          <p>Measures how long the model takes on <em>this</em> device. Check a leaf first, then run the test.</p>
+          <button id="benchBtn" class="btn wide" disabled>Run speed test (30 runs)</button>
+          <pre id="benchOut" class="bench"></pre>
+        </div>
+      </details>
+    </section>
+
+    <button id="installBtn" class="btn primary wide install" hidden>Install app on this phone</button>
+  </main>
+
+  <footer>
+    <p>Advice is general guidance only. Confirm with an agricultural extension officer before acting.</p>
+  </footer>
+
+  <canvas id="work" width="224" height="224" hidden></canvas>
+  <script src="lib/tf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
